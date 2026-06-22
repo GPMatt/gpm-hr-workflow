@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GPM — Maintenance Tech HR Workflow</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f0f4e8;
+      color: #1a2e05;
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      background: #1a2e05;
+      color: #d9f47c;
+      padding: 28px 40px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    header .logo {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: #d9f47c;
+    }
+    header .divider { width: 2px; height: 36px; background: #3a5c10; }
+    header h1 { font-size: 18px; font-weight: 600; color: #e8f8c4; }
+    header p { font-size: 13px; color: #8fb860; margin-top: 2px; }
+
+    /* ── Layout ── */
+    .columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      padding: 32px 32px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* ── Section headers ── */
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .onboard-label { background: #84cc16; color: #1a2e05; }
+    .offboard-label { background: #dc2626; color: #fff; }
+
+    /* ── Cards ── */
+    .card {
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 4px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .card-trigger {
+      background: #1a2e05;
+      color: #d9f47c;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .card-trigger .sub {
+      font-size: 12px;
+      font-weight: 400;
+      color: #8fb860;
+      margin-top: 6px;
+    }
+    .card-auto {
+      background: #ecfccb;
+      border: 1.5px solid #84cc16;
+    }
+    .card-auto-red {
+      background: #fff1f2;
+      border: 1.5px solid #f87171;
+    }
+    .card-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .card-notify {
+      background: #fefce8;
+      border: 1.5px solid #fde047;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13px;
+    }
+    .card-notify.red {
+      background: #fff1f2;
+      border-color: #f87171;
+    }
+    .card-packet {
+      background: #f0fdf4;
+      border: 1.5px solid #4ade80;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13px;
+    }
+    .card-checklist {
+      background: #fff;
+      border: 1.5px solid #d1fae5;
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-size: 13px;
+    }
+    .card-email {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13px;
+    }
+    .card-complete {
+      background: #1a2e05;
+      color: #d9f47c;
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .card-complete-red {
+      background: #7f1d1d;
+      color: #fecaca;
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* ── Checklist items ── */
+    .checklist { list-style: none; margin-top: 10px; }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 4px 0;
+      border-bottom: 1px solid #f0fdf4;
+      font-size: 13px;
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .checklist li .box {
+      width: 16px;
+      height: 16px;
+      border: 1.5px solid #84cc16;
+      border-radius: 3px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .checklist li .box.red { border-color: #f87171; }
+    .tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    .tag-link { background: #e0f2fe; color: #0369a1; }
+    .tag-laura { background: #fef3c7; color: #92400e; }
+    .tag-auto { background: #d1fae5; color: #065f46; }
+
+    /* ── Section titles inside cards ── */
+    .section-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #4a7c1f;
+      margin: 14px 0 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #d9f99d;
+    }
+    .section-title.red {
+      color: #b91c1c;
+      border-bottom-color: #fecaca;
+    }
+
+    /* ── Arrow connector ── */
+    .arrow {
+      text-align: center;
+      font-size: 20px;
+      color: #84cc16;
+      margin: 6px 0;
+      line-height: 1;
+    }
+    .arrow.red { color: #f87171; }
+
+    /* ── Forms list ── */
+    .form-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      border-radius: 99px;
+      padding: 3px 10px;
+      font-size: 12px;
+      margin: 3px 3px 3px 0;
+      color: #166534;
+      font-weight: 500;
+    }
+
+    /* ── Footer note ── */
+    .footnote {
+      text-align: center;
+      font-size: 12px;
+      color: #6b8c3a;
+      padding: 24px 32px;
+      max-width: 1400px;
+      margin: 0 auto;
+      border-top: 1px solid #d9f47c;
+    }
+
+    /* ── Legend ── */
+    .legend {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 0 32px 24px;
+      max-width: 1400px;
+      margin: 0 auto;
+      font-size: 12px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+    }
+
+    @media (max-width: 900px) {
+      .columns { grid-template-columns: 1fr; }
+      .card-split { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">GPM</div>
+  <div class="divider"></div>
+  <div>
+    <h1>Maintenance Tech — HR Automation Workflow</h1>
+    <p>Onboarding &amp; Offboarding · Jason (Ops) + Laura (Admin) · Draft v1</p>
+  </div>
+</header>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#ecfccb;border:1.5px solid #84cc16"></div> Automated by Apps Script</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#fff;border:1.5px solid #d1fae5"></div> Manual checklist (Jason)</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#eff6ff;border:1.5px solid #93c5fd"></div> Auto-drafted email</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#fefce8;border:1.5px solid #fde047"></div> Laura notification</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#f0fdf4;border:1.5px solid #4ade80"></div> New hire packet (ADP Run / DocuSign)</div>
+</div>
+
+<div class="columns">
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!--                  ONBOARDING                   -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div>
+    <div class="section-label onboard-label">↑ Onboarding</div>
+
+    <!-- Trigger -->
+    <div class="card card-trigger">
+      Jason fills Google Form
+      <div class="sub">Name · Personal email · Start date · Hourly rate · Equipment assigned</div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <!-- Auto fires -->
+    <div class="card card-auto">
+      <strong>⚡ Apps Script fires automatically</strong>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <!-- Split: Laura email + New hire packet -->
+    <div class="card-split">
+      <div class="card-notify">
+        <strong>📧 Laura notified</strong><br/>
+        <span style="color:#78716c;font-size:12px;margin-top:4px;display:block">
+          "FYI: [Name] hired at $X/hr,<br/>starts [Date]"
+        </span>
+      </div>
+      <div class="card-packet">
+        <strong>📋 New hire packet</strong><br/>
+        <span style="color:#166534;font-size:12px;display:block;margin-top:6px">Sent to personal email:</span>
+        <div style="margin-top:6px">
+          <span class="form-pill">W-4</span>
+          <span class="form-pill">MI-W4</span>
+          <span class="form-pill">I-9</span>
+          <span class="form-pill">Direct Deposit</span>
+          <span class="form-pill">Background Check</span>
+          <span class="form-pill">Handbook Ack.</span>
+          <span class="form-pill">Vehicle &amp; CC Policy</span>
+        </div>
+        <div style="font-size:11px;color:#6b7280;margin-top:8px">via ADP Run (if enabled) or DocuSign template</div>
+      </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <!-- Jason checklist -->
+    <div class="card-checklist">
+      <strong>Jason's Onboarding Checklist</strong>
+      <div style="font-size:11px;color:#6b7280;margin-top:2px">Auto-emailed with direct portal links</div>
+
+      <div class="section-title">Accounts &amp; Access</div>
+      <ul class="checklist">
+        <li><div class="box"></div>Create GPM Gmail account <span class="tag tag-link">admin.google.com</span></li>
+        <li><div class="box"></div>Share Google Drive folder</li>
+        <li><div class="box"></div>Invite to AppFolio <span class="tag tag-link">portal link</span></li>
+        <li><div class="box"></div>Add to T-Sheets <span class="tag tag-laura">→ Laura</span></li>
+        <li><div class="box"></div>Add to ACE Hardware account <span class="tag tag-link">portal link</span></li>
+        <li><div class="box"></div>Add to Modern account <span class="tag tag-link">portal link</span></li>
+        <li><div class="box"></div>Add to HD Supply account <span class="tag tag-link">portal link</span></li>
+        <li><div class="box"></div>Add to Company Card — Elon Financial <span class="tag tag-link">portal link</span></li>
+      </ul>
+
+      <div class="section-title">Devices</div>
+      <ul class="checklist">
+        <li><div class="box"></div>Assign iPhone + create Managed Apple ID (ABM)</li>
+        <li><div class="box"></div>Assign iPad — auto-configures via ABM + Jamf <span class="tag tag-auto">zero-touch</span></li>
+      </ul>
+
+      <div class="section-title">Physical</div>
+      <ul class="checklist">
+        <li><div class="box"></div>Issue keys → logged in tracker</li>
+        <li><div class="box"></div>Assign van → van inventory logged</li>
+        <li><div class="box"></div>Uniforms <span class="tag tag-auto">auto-email drafted</span></li>
+      </ul>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <!-- Auto-sent emails -->
+    <div class="card-email">
+      <strong>📨 Auto-drafted emails sent on Jason's behalf</strong>
+      <ul style="margin-top:10px;padding-left:16px;font-size:13px;line-height:1.9">
+        <li><strong>Mike Murphy @ The Browers Agency</strong><br/>
+          <span style="color:#6b7280">"Please add [Name] to approved drivers list effective [Start Date]"</span></li>
+        <li style="margin-top:8px"><strong>Maurer's Textiles rep</strong><br/>
+          <span style="color:#6b7280">"Please process uniform order for new tech [Name], start date [Date]"</span></li>
+      </ul>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <!-- Completion -->
+    <div class="card card-complete">
+      ✅ All items complete → Laura notified<br/>
+      <span style="font-weight:400;font-size:13px;color:#a3e635;margin-top:4px;display:block">
+        On-call list + property list auto-updated in Google Sheets
+      </span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!--                  OFFBOARDING                  -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div>
+    <div class="section-label offboard-label">↓ Offboarding</div>
+
+    <!-- Trigger -->
+    <div class="card card-trigger" style="background:#7f1d1d;color:#fecaca;">
+      Jason fills Offboarding Form
+      <div class="sub" style="color:#f87171">Name · Last day · Termination type · Reason (optional)</div>
+    </div>
+
+    <div class="arrow red">↓</div>
+
+    <!-- Auto fires -->
+    <div class="card card-auto-red">
+      <strong>⚡ Apps Script fires automatically</strong>
+    </div>
+
+    <div class="arrow red">↓</div>
+
+    <!-- Split: Laura hold + Jason checklist -->
+    <div class="card-split">
+      <div class="card-notify red">
+        <strong>⚠️ Laura notified</strong><br/>
+        <span style="color:#991b1b;font-size:12px;margin-top:4px;display:block;font-weight:600">
+          HOLD final paycheck<br/>for [Name]<br/>until checklist complete
+        </span>
+      </div>
+      <div class="card-notify" style="background:#fff7ed;border-color:#fdba74">
+        <strong>📋 Jason's checklist</strong><br/>
+        <span style="font-size:12px;color:#92400e">Emailed with<br/>portal links</span>
+      </div>
+    </div>
+
+    <div class="arrow red">↓</div>
+
+    <!-- Jason checklist -->
+    <div class="card-checklist">
+      <strong>Jason's Offboarding Checklist</strong>
+      <div style="font-size:11px;color:#6b7280;margin-top:2px">Must be 100% complete before paycheck releases</div>
+
+      <div class="section-title red">Equipment Return</div>
+      <ul class="checklist">
+        <li><div class="box red"></div>Van inventory audit (vs. original log at hire)</li>
+        <li><div class="box red"></div>iPhone collected</li>
+        <li><div class="box red"></div>iPad collected <em>OR</em> remote wipe via Jamf <span class="tag tag-auto">1 click</span></li>
+        <li><div class="box red"></div>Keys collected</li>
+        <li><div class="box red"></div>Uniforms collected</li>
+      </ul>
+
+      <div class="section-title red">Access Removal</div>
+      <ul class="checklist">
+        <li><div class="box red"></div>Remove from ACE account <span class="tag tag-link">portal link</span></li>
+        <li><div class="box red"></div>Remove from Modern account <span class="tag tag-link">portal link</span></li>
+        <li><div class="box red"></div>Remove from HD Supply account <span class="tag tag-link">portal link</span></li>
+        <li><div class="box red"></div>Remove from Company Card — Elon Financial <span class="tag tag-link">portal link</span></li>
+        <li><div class="box red"></div>Remove from AppFolio</li>
+        <li><div class="box red"></div>Suspend Google Workspace account</li>
+        <li><div class="box red"></div>Remove from T-Sheets <span class="tag tag-laura">→ Laura</span></li>
+      </ul>
+
+      <div class="section-title red">CC Receipt Audit</div>
+      <ul class="checklist">
+        <li><div class="box red"></div>All outstanding charges accounted for</li>
+        <li><div class="box red"></div>Missing receipts flagged for paycheck deduction<br/>
+          <span style="font-size:11px;color:#9ca3af;padding-left:24px;display:block">(per signed Vehicle &amp; CC Policy)</span></li>
+      </ul>
+    </div>
+
+    <div class="arrow red">↓</div>
+
+    <!-- Auto-sent emails -->
+    <div class="card-email" style="background:#fff1f2;border-color:#fca5a5;">
+      <strong>📨 Auto-drafted emails sent on Jason's behalf</strong>
+      <ul style="margin-top:10px;padding-left:16px;font-size:13px;line-height:1.9">
+        <li><strong>Mike Murphy @ The Browers Agency</strong><br/>
+          <span style="color:#6b7280">"Please remove [Name] from approved drivers list effective [Last Day]"</span></li>
+        <li style="margin-top:8px"><strong>Maurer's Textiles rep</strong><br/>
+          <span style="color:#6b7280">"No further uniform orders for [Name] — terminated [Last Day]"</span></li>
+      </ul>
+    </div>
+
+    <div class="arrow red">↓</div>
+
+    <!-- Jason marks complete -->
+    <div class="card card-auto-red" style="text-align:center;padding:14px;">
+      <strong>Jason marks checklist 100% complete</strong>
+    </div>
+
+    <div class="arrow red">↓</div>
+
+    <!-- Final release -->
+    <div class="card card-complete-red">
+      ✅ Laura notified — CLEAR TO RELEASE paycheck<br/>
+      <span style="font-weight:400;font-size:13px;color:#fca5a5;margin-top:4px;display:block">
+        Employee removed from on-call list + property list automatically
+      </span>
+    </div>
+  </div>
+
+</div>
+
+<div class="footnote">
+  <strong>GPM — Green Property Management</strong> · Maintenance Tech HR Workflow · Draft v1 · 2026<br/>
+  <span style="color:#9ab870">Built on: Google Forms → Apps Script · ADP Run · Apple Business Manager + Jamf Now · Google Workspace</span>
+</div>
+
+</body>
+</html>
